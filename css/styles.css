@@ -1,0 +1,171 @@
+html,
+body {
+  height: 110%;
+  margin: 0;
+  padding: 0;
+  background: #fdfdfd; /* o el color/fondo que uses */
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden; /* evita scroll horizontal si algo se desborda */
+}
+/*  #carouselExampleIndicators {} */
+
+main {
+  min-height: 100%; /* asegura que al menos ocupe toda la pantalla */
+  font-family: Arial, sans-serif;
+  /* background: radial-gradient(at top left, #ff1a1a 0%, transparent 40%),
+    radial-gradient(at top right, #ff1a1a 0%, transparent 40%),
+    radial-gradient(at bottom left, #6a00ff 0%, transparent 40%),
+    radial-gradient(at bottom right, #6a00ff 0%, transparent 40%), #0d0c1d; */
+  background-image: url("../img/back.jfif");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto; /* <-- mantiene la proporción, no recorta */
+  background-color: #000; /* color de fondo para bordes vacíos */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.carousel {
+  width: 100%;
+  max-width: 800px; /* ajustá según tu diseño */
+  margin: 2rem auto;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ajusta sin deformar */
+  max-height: 500px; /* evita que sea más alto que esto */
+}
+main p {
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+body {
+  overflow-y: auto; /* habilita scroll vertical si el contenido lo necesita */
+  scroll-behavior: smooth;
+}
+
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(1); /* tamaño normal al inicio */
+  transition: opacity 3.5s ease, transform 3s ease; /* transición suave */
+}
+
+#splash.hidden {
+  opacity: 0; /* desvanecimiento */
+  transform: scale(1.2); /* ligero zoom out mientras desaparece */
+  pointer-events: none;
+}
+
+/* Contenido */
+#contenido {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff opacity 0.5;
+}
+
+#contenido.visible {
+  display: block;
+  opacity: 1;
+}
+#main,
+h1 {
+  font-family: "Poppins", sans-serif !important; /* elegante y moderna */
+  color: #ab46d3; /* rojo vibrante */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7); /* sombra para destacar */
+  margin-bottom: 20px;
+  transition: transform 0.5s ease, color 0.5s ease;
+  size: 3.5rem !important;
+  font-weight: 1000;
+  -webkit-text-stroke: 1px #000000;
+}
+/* Efecto hover opcional */
+#contenido h1:hover {
+  transform: scale(1.05); /* pequeño zoom */
+  color: #ffffff; /* resalta un poco más al pasar el mouse */
+}
+#message {
+  font-family: "Poppins", sans-serif;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* 🎶 Reproductor */
+.player {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+}
+
+.btn-player {
+  background: #444;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.btn-player:hover {
+  background: #666;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  background: #555;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #00bcd4;
+  transition: width 0.1s;
+}
+
+.pintImg {
+  width: 100% !important;
+  height: 70vh !important; /* ocupa el 60% del alto de la pantalla */
+  object-fit: cover; /* recorta sin deformar */
+}

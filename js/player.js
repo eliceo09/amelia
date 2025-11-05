@@ -38,16 +38,16 @@ window.addEventListener("load", () => {
 // --- Reproductor ---
 const songs = [
   {
-    title: " esta es mi Fav de mi Fav",
-    file: "./music/loml.mp3",
+    title: "Un Poco Mas de lo que puedo cantar bien",
+    file: "./music/chau.mp3",
   },
   {
-    title: "soy un ...",
+    title: "un poco mas del Zar",
+    file: "./music/parte de mi.mp3",
+  },
+  {
+    title: "Esta no te va a gustar la intro, pero dale la oportunidad",
     file: "./music/apasionado.mp3",
-  },
-  {
-    title: "The tittle says it all",
-    file: "./music/aunenmissuenios.mp3",
   },
 ];
 
